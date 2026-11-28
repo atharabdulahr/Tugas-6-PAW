@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Hasil build (dibuat ulang dengan `npm run build`)
+dist/
+
+# Environment variables lokal (bisa berisi rahasia). Yang di-commit hanya .env.example
+.env
+.env.local
+.env.*.local
+
+# Log & file sistem/editor
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/

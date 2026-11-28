@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Aplikasi pengelola daftar tugas kuliah - TypeScript + Vite" />
+    <title>Daftar Tugas Kuliah</title>
+  </head>
+  <body>
+    <div class="container">
+      <header class="header">
+        <h1 id="app-name">Daftar Tugas Kuliah</h1>
+        <p class="subtitle">Kelola tugas kuliahmu dengan rapi</p>
+        <div class="stats" id="stats"></div>
+      </header>
+
+      <main>
+        <section class="card" aria-labelledby="form-title">
+          <h2 id="form-title">Tambah Tugas</h2>
+          <form id="task-form" novalidate>
+            <input type="hidden" id="task-id" />
+            <div class="field">
+              <label for="title">Judul tugas</label>
+              <input id="title" type="text" placeholder="mis. Laporan praktikum Basis Data" required />
+            </div>
+            <div class="row">
+              <div class="field">
+                <label for="course">Mata kuliah</label>
+                <input id="course" type="text" placeholder="mis. Pengembangan Aplikasi Web" />
+              </div>
+              <div class="field">
+                <label for="deadline">Tenggat</label>
+                <input id="deadline" type="date" />
+              </div>
+              <div class="field">
+                <label for="priority">Prioritas</label>
+                <select id="priority">
+                  <option value="rendah">Rendah</option>
+                  <option value="sedang" selected>Sedang</option>
+                  <option value="tinggi">Tinggi</option>
+                </select>
+              </div>
+            </div>
+            <p class="error" id="form-error" role="alert" hidden></p>
+            <div class="actions">
+              <button type="submit" class="btn primary" id="submit-btn">Tambah Tugas</button>
+              <button type="button" class="btn" id="cancel-btn" hidden>Batal</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="card" aria-labelledby="list-title">
+          <div class="list-head">
+            <h2 id="list-title">Daftar Tugas</h2>
+            <div class="filters" role="group" aria-label="Filter status">
+              <button class="chip active" data-filter="semua">Semua</button>
+              <button class="chip" data-filter="belum">Belum Selesai</button>
+              <button class="chip" data-filter="selesai">Selesai</button>
+            </div>
+          </div>
+          <ul class="task-list" id="task-list"></ul>
+        </section>
+
+        <section class="card about" aria-labelledby="about-title">
+          <h2 id="about-title">Penjelasan Teknis Proyek</h2>
+          <p class="muted">Ringkasan penggunaan tools dalam proyek ini (klik tiap bagian untuk membuka).</p>
+
+          <details open>
+            <summary>Git &amp; GitHub</summary>
+            <p>
+              <strong>Git</strong> adalah version control: setiap perubahan kode dicatat sebagai
+              <em>commit</em> sehingga riwayat bisa dilacak dan dikembalikan. Pekerjaan dipisah ke
+              <em>branch</em> (mis. <code>feature/footer-info</code>) agar fitur baru tidak mengganggu
+              <code>main</code>, lalu digabung lewat <em>merge</em> atau <em>Pull Request</em> di GitHub.
+              Jika dua branch mengubah baris yang sama, terjadi <em>merge conflict</em> yang diselesaikan
+              manual. File <code>.gitignore</code> mencegah <code>node_modules</code>, <code>dist</code>,
+              dan <code>.env</code> ikut terunggah.
+            </p>
+          </details>
+
+          <details>
+            <summary>npm, package.json &amp; semantic versioning</summary>
+            <p>
+              <strong>npm</strong> adalah package manager Node.js. <code>package.json</code> mencatat
+              metadata proyek, <em>scripts</em> (<code>npm run dev</code>, <code>npm run build</code>),
+              dan daftar paket. <code>dependencies</code> dibutuhkan saat aplikasi berjalan,
+              sedangkan <code>devDependencies</code> hanya dibutuhkan saat pengembangan/build
+              (di proyek ini: <code>vite</code> dan <code>typescript</code>). Penulisan versi mengikuti
+              <em>semantic versioning</em> <code>MAJOR.MINOR.PATCH</code>: tanda <code>^1.2.3</code>
+              mengizinkan update MINOR/PATCH (hingga &lt;2.0.0), sedangkan <code>~1.2.3</code> hanya PATCH.
+              <code>package-lock.json</code> mengunci versi persis agar instalasi konsisten.
+            </p>
+          </details>
+
+          <details>
+            <summary>TypeScript</summary>
+            <p>
+              TypeScript menambahkan sistem tipe pada JavaScript sehingga kesalahan (mis. salah tipe data
+              atau salah ketik nilai status) ketahuan <em>sebelum</em> aplikasi dijalankan. Contoh di kode:
+              tipe primitif (<code>string</code>, <code>number</code>, <code>boolean</code>), array
+              <code>Task[]</code>, <code>interface Task</code>, <code>type Status = "belum" | "selesai"</code>
+              (type alias + union type), dan generics seperti <code>loadFromStorage&lt;T&gt;()</code>.
+            </p>
+          </details>
+
+          <details>
+            <summary>Vite</summary>
+            <p>
+              Vite adalah build tool modern. Saat pengembangan (<code>npm run dev</code>) Vite menyajikan
+              file langsung lewat ES Modules sehingga server menyala hampir instan dan perubahan tampil
+              seketika (HMR). Saat <code>npm run build</code>, Vite menggabungkan dan meminifikasi kode
+              menjadi file statis di folder <code>dist/</code> yang siap diunggah ke website.
+            </p>
+          </details>
+
+          <details>
+            <summary>Environment variables (.env)</summary>
+            <p>
+              Konfigurasi dipisah dari kode lewat file <code>.env</code> (nama, versi, dan author aplikasi
+              yang tampil di header/footer). <code>.env</code> tidak di-commit; yang di-commit adalah
+              <code>.env.example</code> sebagai contoh. Variabel yang dibaca Vite harus berawalan
+              <code>VITE_</code> dan <strong>akan terlihat publik di browser</strong>, jadi password atau
+              API key rahasia tidak boleh disimpan di sini (rahasia sebaiknya hanya ada di server/backend).
+            </p>
+          </details>
+
+          <details>
+            <summary>Compiler, transpiler &amp; bundler</summary>
+            <p>
+              <strong>Compiler</strong> menerjemahkan kode ke bentuk lain yang lebih rendah levelnya;
+              di sini <code>tsc</code> melakukan <em>type checking</em> pada kode TypeScript.
+              <strong>Transpiler</strong> mengubah kode ke bahasa/versi lain di level yang sama:
+              TypeScript → JavaScript yang bisa dijalankan browser (di Vite 8 dikerjakan oleh Oxc).
+              <strong>Bundler</strong> menggabungkan banyak modul (<code>main.ts</code>, <code>store.ts</code>,
+              <code>utils.ts</code>, CSS) menjadi sedikit file teroptimasi — di Vite 8 oleh Rolldown —
+              sehingga halaman memuat lebih cepat.
+            </p>
+          </details>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <p id="footer-text"></p>
+      </footer>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
